@@ -5,6 +5,16 @@ from supabase import create_client
 # --- 0. PAGE CONFIG (Must be the first line) ---
 st.set_page_config(page_title="RepairOS", page_icon="🔧", layout="centered")
 
+# --- CSS HACK: HIDE STREAMLIT BRANDING ---
+hide_st_style = """
+            <style>
+            #MainMenu {visibility: hidden;}
+            footer {visibility: hidden;}
+            header {visibility: hidden;}
+            </style>
+            """
+st.markdown(hide_st_style, unsafe_allow_html=True)
+
 # --- 1. SETUP: CONNECT TO THE CLOUD ---
 try:
     url = st.secrets["supabase"]["url"]
