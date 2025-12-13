@@ -8,9 +8,10 @@ st.set_page_config(page_title="RepairOS", page_icon="🔧", layout="centered")
 # --- CSS HACK: HIDE STREAMLIT BRANDING ---
 hide_st_style = """
             <style>
-            #MainMenu {visibility: hidden;}
-            footer {visibility: hidden;}
-            header {visibility: hidden;}
+            #MainMenu {visibility: hidden !important;}
+            footer {visibility: hidden !important;}
+            header {visibility: hidden !important;}
+            div[data-testid="stToolbar"] {visibility: hidden !important;}
             </style>
             """
 st.markdown(hide_st_style, unsafe_allow_html=True)
